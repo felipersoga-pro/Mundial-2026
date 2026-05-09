@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Monas Repetidas - Mundial 2026{% endblock %}
+
+{% block body_class %}bg-repetidas{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Mis Repetidas</h1>
+    <p>Gestiona los cromos que tienes para intercambiar</p>
+</div>
+
+<div class="selecciones-grid">
+    {% for equipo in equipos %}
+        <a href="{{ url_for('equipo_repetida', equipo_id=equipo.id) }}" class="equipo-btn {{ equipo.id }}">
+            <span class="flag" style="margin-right: 8px; font-size: 1.2em;">{{ equipo.flag }}</span>
+            <span class="name">{{ equipo.name }}</span>
+        </a>
+    {% endfor %}
+</div>
+{% endblock %}

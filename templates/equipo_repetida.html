@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Repetidas {{ equipo.name }} - Mundial 2026{% endblock %}
+
+{% block body_class %}equipo-page-{{ equipo.id }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><span class="flag">{{ equipo.flag }}</span> {{ equipo.name }} (Repetidas)</h1>
+    <p>Añade o resta tus monas repetidas</p>
+</div>
+
+<form method="POST" action="{{ url_for('equipo_repetida', equipo_id=equipo.id) }}" class="stickers-form">
+    <div class="stickers-grid">
+        {% for i in range(1, equipo.count + 1) %}
+            {% set count = cantidades.get(i, 0) %}
+            <div class="sticker-card {% if count > 0 %}repetida-activa{% endif %}">
+                {% if equipo.id == 'carta-00' %}
+                    <div class="sticker-number" style="margin-top: 1rem;">00</div>
+                {% else %}
+                    <div class="sticker-country">{% if equipo.id == 'fwc' %}FWC{% elif equipo.id == 'cc' %}CC{% else %}{{ equipo.flag }}{% endif %}</div>
+                    <div class="sticker-number">{{ i }}</div>
+                {% endif %}
+                
+                <div class="rep-control">
+                    <button type="button" class="btn-minus">-</button>
+                    <input type="number" name="cantidad_{{ i }}" class="rep-input" value="{{ count }}" min="0" max="100" readonly>
+                    <button type="button" class="btn-plus">+</button>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    
+    <div class="form-actions">
+        <a href="{{ url_for('repetidas') }}" class="btn-secondary">Volver</a>
+        <button type="submit" class="btn-primary save-btn">Guardar</button>
+    </div>
+</form>
+
+<script>
+document.querySelectorAll('.rep-control').forEach(control => {
+    const btnMinus = control.querySelector('.btn-minus');
+    const btnPlus = control.querySelector('.btn-plus');
+    const input = control.querySelector('.rep-input');
+    const card = control.closest('.sticker-card');
+
+    const updateCardState = (val) => {
+        if (val > 0) {
+            card.classList.add('repetida-activa');
+        } else {
+            card.classList.remove('repetida-activa');
+        }
+    };
+
+    btnMinus.addEventListener('click', () => {
+        let val = parseInt(input.value) || 0;
+        if (val > 0) {
+            input.value = val - 1;
+            updateCardState(val - 1);
+        }
+    });
+
+    btnPlus.addEventListener('click', () => {
+        let val = parseInt(input.value) || 0;
+        if (val < 100) {
+            input.value = val + 1;
+            updateCardState(val + 1);
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Selecciones - Mundial 2026{% endblock %}
+
+{% block body_class %}bg-selecciones{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Selecciones del Mundial</h1>
+    <p>Explora los equipos y sus cromos</p>
+</div>
+
+<div class="selecciones-grid">
+    {% for equipo in equipos %}
+        <a href="{{ url_for('equipo', equipo_id=equipo.id) }}" class="equipo-btn {{ equipo.id }}">
+            <span class="flag" style="margin-right: 8px; font-size: 1.2em;">{{ equipo.flag }}</span>
+            <span class="name">{{ equipo.name }}</span>
+        </a>
+    {% endfor %}
+</div>
+{% endblock %}

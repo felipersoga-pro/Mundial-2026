@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Iniciar Sesión - Mundial 2026{% endblock %}
+
+{% block body_class %}bg-login{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <h1>Iniciar Sesión</h1>
+    <form method="POST" action="{{ url_for('login') }}">
+        <div class="form-group">
+            <label for="username">Usuario</label>
+            <input type="text" id="username" name="username" required autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn-primary">Entrar</button>
+    </form>
+    <div class="auth-links">
+        <p>¿No tienes cuenta? <a href="{{ url_for('register') }}">Regístrate aquí</a></p>
+    </div>
+</div>
+{% endblock %}

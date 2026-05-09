@@ -1,0 +1,1524 @@
+:root {
+    --primary: #10B981;
+    /* Emerald Green */
+    --secondary: #3B82F6;
+    /* Blue */
+    --accent: #F59E0B;
+    /* Gold */
+    --bg-dark: #0f172a;
+    /* Slate 900 */
+    --text-light: #f8fafc;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body.bg-base {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+}
+
+body.bg-login {
+    background: #BA8B02;
+    /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #181818, #BA8B02);
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #181818, #BA8B02);
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+}
+
+body.bg-register {
+    background: #BA8B02;
+    /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #181818, #BA8B02);
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #181818, #BA8B02);
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+}
+
+body.bg-dashboard {
+    background: #1DA1F2;
+    /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #009ffc, #1DA1F2);
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #009ffc, #1DA1F2);
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+}
+
+body.bg-selecciones {
+    background: #D3CCE3;
+    /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #E9E4F0, #D3CCE3);
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #E9E4F0, #D3CCE3);
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+}
+
+body.bg-repetidas {
+    background: #6A11CB;
+    /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #2575FC, #6A11CB);
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #2575FC, #6A11CB);
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+    background: #05386b;
+    /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #5cdb95, #05386b);
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #5cdb95, #05386b);
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: #abbaab;
+    /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #ffffff, #abbaab);
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #ffffff, #abbaab);
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.user-greeting {
+    color: #cbd5e1;
+}
+
+.nav-btn {
+    color: var(--text-light);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.logout-btn {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+}
+
+.logout-btn:hover {
+    background: rgba(239, 68, 68, 0.4);
+}
+
+/* Flash Messages */
+.flash-messages {
+    margin-bottom: 1.5rem;
+}
+
+.flash {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    backdrop-filter: blur(5px);
+}
+
+.flash.error {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+}
+
+.flash.success {
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #6ee7b7;
+}
+
+/* Auth Cards */
+.auth-container {
+    max-width: 400px;
+    margin: auto;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 1.5rem;
+    padding: 3rem 2rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    margin-top: 5vh;
+}
+
+.auth-container h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #94a3b8;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.5rem;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 0.75rem;
+    background: linear-gradient(to right, var(--primary), #059669);
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+}
+
+.auth-links {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.auth-links a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.auth-links a:hover {
+    color: #34d399;
+}
+
+/* Dashboard */
+.dashboard-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    padding-top: 2rem;
+}
+
+.main-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 1.5rem;
+    text-decoration: none;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 600;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    background: #11998e;
+    /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #38ef7d, #11998e);
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #38ef7d, #11998e);
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+}
+
+.main-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: 0.5s;
+}
+
+.main-btn:hover::before {
+    left: 100%;
+}
+
+.main-btn:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: var(--primary);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.btn-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+
+}
+
+/* Selecciones Grid */
+.page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.page-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    background: #152331;
+    /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #000000, #152331);
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #000000, #152331);
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.page-header p {
+    background: #0f0c29;
+    /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #24243e, #302b63, #0f0c29);
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    /* Cambia esto por el color que desees para el subtítulo */
+
+}
+
+.selecciones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.equipo-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.equipo-btn:hover {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: var(--secondary);
+    transform: translateY(-5px);
+    color: white;
+    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.2);
+}
+
+/* Colores de Equipos Individuales */
+.equipo-btn.carta-00 {
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    color: #451a03;
+    border-color: #fbbf24;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+}
+
+.equipo-btn.fwc {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    color: rgb(0, 0, 0);
+    border-color: #f59e0b;
+}
+
+.equipo-btn.mexico {
+    background: linear-gradient(135deg, #0f9b0f, #FFFFFF, #F00000);
+    color: rgb(4, 4, 4);
+    border-color: #10b981;
+}
+
+.equipo-btn.south-africa {
+    background: linear-gradient(135deg, #000000, #FFE000, #0f9b0f, #FFFFFF, #0A2A88, #F00000);
+    color: rgb(0, 0, 0);
+    border-color: #059669;
+}
+
+.equipo-btn.korea-republic {
+    background: linear-gradient(135deg, #FFFFFF, #dc2626, #2563eb, #000000);
+    color: rgb(0, 0, 0);
+    border-color: #ef4444;
+}
+
+.equipo-btn.czechia {
+    background: linear-gradient(135deg, #2563eb, #FFFFFF, #dc2626);
+    color: rgb(0, 0, 0);
+    border-color: #3b82f6;
+}
+
+.equipo-btn.brazil {
+    background: linear-gradient(135deg, #16a34a, #fbbf24, #0A2A88);
+    color: rgb(0, 0, 0);
+    border-color: #22c55e;
+}
+
+.equipo-btn.morocco {
+    background: linear-gradient(135deg, #16a34a, #dc2626);
+    color: rgb(0, 0, 0);
+    border-color: #ef4444;
+}
+
+.equipo-btn.haiti {
+    background: linear-gradient(135deg, #0c0c6d, #dc2626);
+    color: rgb(0, 0, 0);
+    border-color: #3b82f6;
+}
+
+.equipo-btn.scotland {
+    background: linear-gradient(135deg, #FFFFFF, #3b82f6);
+    color: rgb(0, 0, 0);
+    border-color: #2563eb;
+}
+
+.equipo-btn.germany {
+    background: linear-gradient(135deg, #000000, #dc2626, #fbbf24);
+    color: rgb(0, 0, 0);
+    border-color: #374151;
+}
+
+.equipo-btn.curacao {
+    background: linear-gradient(135deg, #0c0c6d, #fcd34d);
+    color: rgb(0, 0, 0);
+    border-color: #60a5fa;
+}
+
+.equipo-btn.cote-divoire {
+    background: linear-gradient(135deg, #f97316, #FFFFFF, #10b981);
+    color: rgb(0, 0, 0);
+    border-color: #fb923c;
+}
+
+.equipo-btn.ecuador {
+    background: linear-gradient(135deg, #fcd34d, #2563eb, #b92b27);
+    color: rgb(0, 0, 0);
+    border-color: #fde047;
+}
+
+.equipo-btn.belgium {
+    background: linear-gradient(135deg, #000000, #fcd34d, #dc2626);
+    color: rgb(0, 0, 0);
+    border-color: #ef4444;
+}
+
+.equipo-btn.egipt {
+    background: linear-gradient(135deg, #dc2626, #FFFFFF, #000000);
+    color: rgb(0, 0, 0);
+    border-color: #ef4444;
+}
+
+.equipo-btn.ir-iran {
+    background: linear-gradient(135deg, #10b981, #FFFFFF, #dc2626);
+    color: rgb(0, 0, 0);
+    border-color: #059669;
+}
+
+.equipo-btn.new-zealand {
+    background: linear-gradient(135deg, #0c0c6d, #FFFFFF, #dc2626);
+    color: rgb(0, 0, 0);
+    border-color: #374151;
+}
+
+.equipo-btn.france {
+    background: linear-gradient(135deg, #1d4ed8, #FFFFFF, #ff3939);
+    color: rgb(0, 0, 0);
+    border-color: #2563eb;
+}
+
+.equipo-btn.senegal {
+    background: linear-gradient(135deg, #16a34a, #fcd34d, #dc2626);
+    color: rgb(0, 0, 0);
+    border-color: #22c55e;
+}
+
+.equipo-btn.iraq {
+    background: linear-gradient(135deg, #dc2626, #FFFFFF, #1f2937);
+    color: rgb(0, 0, 0);
+    border-color: #ef4444;
+}
+
+.equipo-btn.norway {
+    background: linear-gradient(135deg, #dc2626, #1d4ed8, #FFFFFF);
+    color: rgb(0, 0, 0);
+    border-color: #ef4444;
+}
+
+.equipo-btn.portugal {
+    background: linear-gradient(135deg, #dc2626, #16a34a);
+    color: rgb(0, 0, 0);
+    border-color: #ef4444;
+}
+
+.equipo-btn.congo-dr {
+    background: linear-gradient(135deg, #2563eb, #dc2626, #ffe601);
+    color: rgb(0, 0, 0);
+    border-color: #3b82f6;
+}
+
+.equipo-btn.uzbekistan {
+    background: linear-gradient(135deg, #3b82f6, #FFFFFF, #16a34a);
+    color: rgb(0, 0, 0);
+    border-color: #60a5fa;
+}
+
+.equipo-btn.colombia {
+    background: linear-gradient(135deg, #fcd34d, #3300FC, #dc2626);
+    color: rgb(0, 0, 0);
+    border-color: #fbbf24;
+}
+
+.equipo-btn.canada {
+    background: linear-gradient(135deg, #dc2626, #ffffff, #dc2626);
+    color: rgb(0, 0, 0);
+    border-color: #ef4444;
+}
+
+.equipo-btn.bosnia {
+    background: linear-gradient(135deg, #1d4ed8, #FFFFFF, #fcd34d);
+    color: rgb(0, 0, 0);
+    border-color: #2563eb;
+}
+
+.equipo-btn.qatar {
+    background: linear-gradient(135deg, #FFFFFF, #7f1d1d);
+    color: rgb(0, 0, 0);
+    border-color: #b91c1c;
+}
+
+.equipo-btn.switzerland {
+    background: linear-gradient(135deg, #FFFFFF, #e40000);
+    color: rgb(0, 0, 0);
+    border-color: #f87171;
+}
+
+.equipo-btn.usa {
+    background: linear-gradient(135deg, #ffffff, #1d4ed8, #dc2626);
+    color: rgb(0, 0, 0);
+    border-color: #2563eb;
+}
+
+.equipo-btn.paraguay {
+    background: linear-gradient(135deg, #dc2626, #FFFFFF, #1d4ed8);
+    color: rgb(0, 0, 0);
+    border-color: #ef4444;
+}
+
+.equipo-btn.australia {
+    background: linear-gradient(135deg, #0c0c6d, #FFFFFF, #a31616);
+    color: rgb(0, 0, 0);
+    border-color: #10b981;
+}
+
+.equipo-btn.turkiye {
+    background: linear-gradient(135deg, #dc2626, #FFFFFF);
+    color: rgb(0, 0, 0);
+    border-color: #ef4444;
+}
+
+.equipo-btn.netherlands {
+    background: linear-gradient(135deg, #960B33, #FFFFFF, #0A2A88);
+    color: rgb(0, 0, 0);
+    border-color: #f97316;
+}
+
+.equipo-btn.japan {
+    background: linear-gradient(135deg, #dc2626, #FFFFFF);
+    color: rgb(0, 0, 0);
+    border-color: #2563eb;
+}
+
+.equipo-btn.sweden {
+    background: linear-gradient(135deg, #2563eb, #fcd34d);
+    color: rgb(0, 0, 0);
+    border-color: #3b82f6;
+}
+
+.equipo-btn.tunisia {
+    background: linear-gradient(135deg, #dc2626, #FFFFFF);
+    color: rgb(0, 0, 0);
+    border-color: #ef4444;
+}
+
+.equipo-btn.spain {
+    background: linear-gradient(135deg, #dc2626, #fcd34d, #dc2626);
+    color: rgb(0, 0, 0);
+    border-color: #ef4444;
+}
+
+.equipo-btn.cabo-verde {
+    background: linear-gradient(135deg, #0c0c6d, #FFFFFF, #fcd34d, #dc2626);
+    color: rgb(0, 0, 0);
+    border-color: #3b82f6;
+}
+
+.equipo-btn.saudi-arabia {
+    background: linear-gradient(135deg, #FFFFFF, #15803d);
+    color: rgb(0, 0, 0);
+    border-color: #22c55e;
+}
+
+.equipo-btn.uruguay {
+    background: linear-gradient(135deg, #fcd34d, #0c0c6d, #FFFFFF);
+    color: rgb(0, 0, 0);
+    border-color: #93c5fd;
+}
+
+.equipo-btn.argentina {
+    background: linear-gradient(135deg, #93c5fd, #FFFFFF, #93c5fd);
+    color: rgb(0, 0, 0);
+    border-color: #bfdbfe;
+}
+
+.equipo-btn.algeria {
+    background: linear-gradient(135deg, #16a34a, #dc2626, #FFFFFF);
+    color: rgb(0, 0, 0);
+    border-color: #22c55e;
+}
+
+.equipo-btn.austria {
+    background: linear-gradient(135deg, #dc2626, #FFFFFF, #dc2626);
+    color: rgb(0, 0, 0);
+    border-color: #ef4444;
+}
+
+.equipo-btn.jordan {
+    background: linear-gradient(135deg, #000000, #dc2626, #FFFFFF, #16a34a);
+    color: rgb(0, 0, 0);
+    border-color: #374151;
+}
+
+.equipo-btn.england {
+    background: linear-gradient(135deg, #f8fafc, #dc2626);
+    color: #000000;
+    border-color: #cbd5e1;
+}
+
+.equipo-btn.croatia {
+    background: linear-gradient(135deg, #dc2626, #FFFFFF, #0c0c6d);
+    color: rgb(0, 0, 0);
+    border-color: #ef4444;
+}
+
+.equipo-btn.ghana {
+    background: linear-gradient(135deg, #dc2626, #facc02, #16a34a);
+    color: rgb(0, 0, 0);
+    border-color: #ef4444;
+}
+
+.equipo-btn.panama {
+    background: linear-gradient(135deg, #dc2626, #2563eb, #FFFFFF);
+    color: rgb(0, 0, 0);
+    border-color: #ef4444;
+}
+
+.equipo-btn.cc {
+    background: #F00000;
+    /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #DC281E, #F00000);
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #DC281E, #F00000);
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    color: rgb(0, 0, 0);
+    border-color: #60a5fa;
+}
+
+.equipo-btn:hover {
+    filter: brightness(1.2);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(255, 255, 255, 0.1);
+}
+
+/* Stickers Grid */
+.stickers-form {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.stickers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.sticker-card {
+    background: var(--sticker-bg, #e2e8f0);
+    /* Color de fondo personalizable */
+    border-radius: 1rem;
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.sticker-card.conseguida {
+    background: var(--sticker-conseguida-bg, #10b981);
+    /* Color verde personalizable */
+    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
+    transform: translateY(-5px);
+}
+
+.sticker-country {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--sticker-num-color, #94a3b8);
+    margin-bottom: -0.5rem;
+    text-align: center;
+    transition: color 0.3s ease;
+}
+
+.sticker-card.conseguida .sticker-country {
+    color: var(--sticker-conseguida-num, #ecfdf5);
+}
+
+.sticker-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--sticker-num-color, #94a3b8);
+    /* Color del número personalizable */
+    transition: color 0.3s ease;
+}
+
+.sticker-card.conseguida .sticker-number {
+    color: var(--sticker-conseguida-num, #ecfdf5);
+    /* Color del número conseguida */
+}
+
+.hidden-checkbox {
+    display: none;
+}
+
+.sticker-btn {
+    cursor: pointer;
+    background: white;
+    color: #475569;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    user-select: none;
+    width: 100%;
+    text-align: center;
+}
+
+.sticker-card.conseguida .sticker-btn {
+    background: #059669;
+    /* Verde oscuro */
+    color: white;
+}
+
+.sticker-btn:hover {
+    transform: scale(1.05);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.btn-secondary {
+    padding: 0.75rem 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.save-btn {
+    width: auto;
+    padding: 0.75rem 3rem;
+}
+
+/* =========================================================================
+   DISEÑOS INDIVIDUALES POR SELECCIÓN
+   =========================================================================
+   Aquí puedes editar el fondo de la página, el color de la casilla y 
+   el color del número de la ficha de forma individual para cada selección.
+   
+   Copia el bloque y usa el id de la selección, por ejemplo:
+   body.equipo-page-[ID_DEL_EQUIPO]
+*/
+
+/* --- FONDO POR DEFECTO --- */
+body[class^="equipo-page-"] {
+    /* Si una selección no tiene su bloque, usará este diseño por defecto */
+    background: linear-gradient(to right, #E9E4F0, #D3CCE3);
+    min-height: 100vh;
+}
+
+/* --- CARTA 00 --- */
+body.equipo-page-carta-00 {
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    --sticker-bg: #fffbeb;
+    --sticker-num-color: #d97706;
+    --sticker-conseguida-bg: #b45309;
+    --sticker-conseguida-num: #ffffff;
+}
+
+/* --- FWC --- */
+body.equipo-page-fwc {
+    background: linear-gradient(135deg, #1f2937, #000000);
+    --sticker-bg: #374151;
+    --sticker-num-color: #fcd34d;
+    --sticker-conseguida-bg: #d97706;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-fwc .page-header h1,
+body.equipo-page-fwc .page-header p {
+    background: none;
+    -webkit-text-fill-color: white;
+    color: white;
+}
+
+/* --- MEXICO --- */
+body.equipo-page-mexico {
+    background: linear-gradient(135deg, #0f9b0f, #FFFFFF, #F00000);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-south-africa {
+    background: linear-gradient(135deg, #000000, #FFE000, #0f9b0f, #FFFFFF, #0A2A88, #F00000);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-korea-republic {
+    background: linear-gradient(135deg, #FFFFFF, #dc2626, #2563eb, #000000);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-czechia {
+    background: linear-gradient(135deg, #2563eb, #FFFFFF, #dc2626);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+/* --- BRASIL --- */
+body.equipo-page-brazil {
+    background: linear-gradient(135deg, #16a34a, #fbbf24, #0A2A88);
+    --sticker-bg: rgba(255, 255, 255, 0.9);
+    --sticker-num-color: #16a34a;
+    --sticker-conseguida-bg: #15803d;
+    --sticker-conseguida-num: #fcd34d;
+}
+
+body.equipo-page-morocco {
+    background: linear-gradient(135deg, #16a34a, #dc2626);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-haiti {
+    background: linear-gradient(135deg, #0c0c6d, #dc2626);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-scotland {
+    background: linear-gradient(135deg, #FFFFFF, #3b82f6);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-germany {
+    background: linear-gradient(135deg, #000000, #dc2626, #fbbf24);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-curacao {
+    background: linear-gradient(135deg, #0c0c6d, #fcd34d);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-cote-divoire {
+    background: linear-gradient(135deg, #f97316, #FFFFFF, #10b981);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-ecuador {
+    background: linear-gradient(135deg, #fcd34d, #2563eb, #b92b27);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-belgium {
+    background: linear-gradient(135deg, #000000, #fcd34d, #dc2626);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-egipt {
+    background: linear-gradient(135deg, #dc2626, #FFFFFF, #000000);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-ir-iran {
+    background: linear-gradient(135deg, #10b981, #FFFFFF, #dc2626);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-new-zealand {
+    background: linear-gradient(135deg, #0c0c6d, #FFFFFF, #dc2626);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-france {
+    background: linear-gradient(135deg, #1d4ed8, #FFFFFF, #ff3939);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-senegal {
+    background: linear-gradient(135deg, #16a34a, #fcd34d, #dc2626);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-iraq {
+    background: linear-gradient(135deg, #dc2626, #FFFFFF, #1f2937);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-norway {
+    background: linear-gradient(135deg, #dc2626, #1d4ed8, #FFFFFF);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-portugal {
+    background: linear-gradient(135deg, #dc2626, #16a34a);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-congo-dr {
+    background: linear-gradient(135deg, #2563eb, #dc2626, #ffe601);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-uzbekistan {
+    background: linear-gradient(135deg, #3b82f6, #FFFFFF, #16a34a);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-colombia {
+    background: linear-gradient(135deg, #fcd34d, #3300FC, #dc2626);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-canada {
+    background: linear-gradient(135deg, #dc2626, #ffffff, #dc2626);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-bosnia {
+    background: linear-gradient(135deg, #1d4ed8, #FFFFFF, #fcd34d);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-qatar {
+    background: linear-gradient(135deg, #FFFFFF, #7f1d1d);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-switzerland {
+    background: linear-gradient(135deg, #FFFFFF, #e40000);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-usa {
+    background: linear-gradient(135deg, #ffffff, #1d4ed8, #dc2626);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-paraguay {
+    background: linear-gradient(135deg, #dc2626, #FFFFFF, #1d4ed8);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-australia {
+    background: linear-gradient(135deg, #0c0c6d, #FFFFFF, #a31616);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-turkiye {
+    background: linear-gradient(135deg, #dc2626, #FFFFFF);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-netherlands {
+    background: linear-gradient(135deg, #960B33, #FFFFFF, #0A2A88);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-japan {
+    background: linear-gradient(135deg, #dc2626, #FFFFFF);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-sweden {
+    background: linear-gradient(135deg, #2563eb, #fcd34d);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-tunisia {
+    background: linear-gradient(135deg, #dc2626, #FFFFFF);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-spain {
+    background: linear-gradient(135deg, #dc2626, #fcd34d, #dc2626);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-cabo-verde {
+    background: linear-gradient(135deg, #0c0c6d, #FFFFFF, #fcd34d, #dc2626);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-saudi-arabia {
+    background: linear-gradient(135deg, #FFFFFF, #15803d);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-uruguay {
+    background: linear-gradient(135deg, #fcd34d, #0c0c6d, #FFFFFF);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-argentina {
+    background: linear-gradient(135deg, #93c5fd, #FFFFFF, #93c5fd);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-algeria {
+    background: linear-gradient(135deg, #16a34a, #dc2626, #FFFFFF);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-austria {
+    background: linear-gradient(135deg, #dc2626, #FFFFFF, #dc2626);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-jordan {
+    background: linear-gradient(135deg, #000000, #dc2626, #FFFFFF, #16a34a);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-england {
+    background: linear-gradient(135deg, #f8fafc, #dc2626);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-croatia {
+    background: linear-gradient(135deg, #dc2626, #FFFFFF, #0c0c6d);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-ghana {
+    background: linear-gradient(135deg, #dc2626, #facc02, #16a34a);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+body.equipo-page-panama {
+    background: linear-gradient(135deg, #dc2626, #2563eb, #FFFFFF);
+    --sticker-bg: rgba(255, 255, 255, 0.8);
+    --sticker-num-color: #047857;
+    --sticker-conseguida-bg: #10b981;
+    --sticker-conseguida-num: #ffffff;
+}
+
+/* =========================================================================
+   RESPONSIVIDAD (Adaptación a Celulares y Tablets)
+   ========================================================================= */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .page-header h1 {
+        font-size: 2rem;
+    }
+
+    .selecciones-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 1rem;
+    }
+
+    .stickers-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 1rem;
+    }
+
+    .sticker-number {
+        font-size: 2.5rem;
+    }
+
+    .sticker-country {
+        font-size: 1.1rem;
+    }
+
+    .equipo-btn {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+}
+
+/* --- COCA COLA --- */
+body.equipo-page-cc {
+    background: linear-gradient(to right, #DC281E, #F00000);
+    --sticker-bg: #ffffff;
+    --sticker-num-color: #DC281E;
+    --sticker-conseguida-bg: #000000;
+    --sticker-conseguida-num: #ffffff;
+}
+
+/* Puedes seguir añadiendo más selecciones aquí usando sus IDs (ej. body.equipo-page-argentina) */
+/* =========================================================================
+   FONDOS DE CASILLAS SOLICITADOS POR EL USUARIO
+   ========================================================================= */
+
+.rep-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: white;
+    padding: 5px;
+    border-radius: 20px;
+    width: 100%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.btn-minus, .btn-plus {
+    background: #e2e8f0;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-minus:hover, .btn-plus:hover {
+    background: #cbd5e1;
+    transform: scale(1.1);
+}
+
+.rep-input {
+    width: 40px;
+    text-align: center;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #1e293b;
+    background: transparent;
+    outline: none;
+}
+
+/* Ocultar flechas del input number */
+.rep-input::-webkit-outer-spin-button,
+.rep-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.rep-input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.sticker-card.repetida-activa {
+    /* Aquí podemos darle un toque para indicar que tiene repetidas si queremos, pero por ahora solo sombra o borde.
+       El color de fondo será el de la selección. */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+    transform: translateY(-5px);
+    border: 2px solid white;
+}
+body.equipo-page-carta-00 .sticker-card {
+    background: #D4AF37 !important;
+}
+body.equipo-page-fwc .sticker-card {
+    background: #D4AF37 !important;
+}
+body.equipo-page-mexico .sticker-card {
+    background: #16a34a !important;
+}
+body.equipo-page-brazil .sticker-card {
+    background: #16a34a !important;
+}
+body.equipo-page-cote-divoire .sticker-card {
+    background: #16a34a !important;
+}
+body.equipo-page-ir-iran .sticker-card {
+    background: #16a34a !important;
+}
+body.equipo-page-saudi-arabia .sticker-card {
+    background: #16a34a !important;
+}
+body.equipo-page-algeria .sticker-card {
+    background: #16a34a !important;
+}
+body.equipo-page-jordan .sticker-card {
+    background: #16a34a !important;
+}
+body.equipo-page-portugal .sticker-card {
+    background: #16a34a !important;
+}
+body.equipo-page-south-africa .sticker-card {
+    background: #facc15 !important;
+}
+body.equipo-page-ecuador .sticker-card {
+    background: #facc15 !important;
+}
+body.equipo-page-senegal .sticker-card {
+    background: #facc15 !important;
+}
+body.equipo-page-colombia .sticker-card {
+    background: #facc15 !important;
+}
+body.equipo-page-ghana .sticker-card {
+    background: #facc15 !important;
+}
+body.equipo-page-korea-republic .sticker-card {
+    background: #3b82f6 !important;
+}
+body.equipo-page-czechia .sticker-card {
+    background: #3b82f6 !important;
+}
+body.equipo-page-bosnia .sticker-card {
+    background: #3b82f6 !important;
+}
+body.equipo-page-haiti .sticker-card {
+    background: #3b82f6 !important;
+}
+body.equipo-page-scotland .sticker-card {
+    background: #3b82f6 !important;
+}
+body.equipo-page-usa .sticker-card {
+    background: #3b82f6 !important;
+}
+body.equipo-page-australia .sticker-card {
+    background: #3b82f6 !important;
+}
+body.equipo-page-curacao .sticker-card {
+    background: #3b82f6 !important;
+}
+body.equipo-page-netherlands .sticker-card {
+    background: #3b82f6 !important;
+}
+body.equipo-page-sweden .sticker-card {
+    background: #3b82f6 !important;
+}
+body.equipo-page-new-zealand .sticker-card {
+    background: #3b82f6 !important;
+}
+body.equipo-page-cabo-verde .sticker-card {
+    background: #3b82f6 !important;
+}
+body.equipo-page-uruguay .sticker-card {
+    background: #3b82f6 !important;
+}
+body.equipo-page-france .sticker-card {
+    background: #3b82f6 !important;
+}
+body.equipo-page-norway .sticker-card {
+    background: #3b82f6 !important;
+}
+body.equipo-page-argentina .sticker-card {
+    background: #3b82f6 !important;
+}
+body.equipo-page-congo-dr .sticker-card {
+    background: #3b82f6 !important;
+}
+body.equipo-page-uzbekistan .sticker-card {
+    background: #3b82f6 !important;
+}
+body.equipo-page-canada .sticker-card {
+    background: #f97316 !important;
+}
+body.equipo-page-switzerland .sticker-card {
+    background: #f97316 !important;
+}
+body.equipo-page-morocco .sticker-card {
+    background: #f97316 !important;
+}
+body.equipo-page-paraguay .sticker-card {
+    background: #f97316 !important;
+}
+body.equipo-page-germany .sticker-card {
+    background: #f97316 !important;
+}
+body.equipo-page-belgium .sticker-card {
+    background: #f97316 !important;
+}
+body.equipo-page-egipt .sticker-card {
+    background: #f97316 !important;
+}
+body.equipo-page-spain .sticker-card {
+    background: #f97316 !important;
+}
+body.equipo-page-iraq .sticker-card {
+    background: #f97316 !important;
+}
+body.equipo-page-croatia .sticker-card {
+    background: #f97316 !important;
+}
+body.equipo-page-qatar .sticker-card {
+    background: #722F37 !important;
+}
+body.equipo-page-cc .sticker-card {
+    background: #ef4444 !important;
+}
+body.equipo-page-england .sticker-card {
+    background: #ef4444 !important;
+}
+body.equipo-page-turkiye .sticker-card {
+    background: #ef4444 !important;
+}
+body.equipo-page-tunisia .sticker-card {
+    background: #ef4444 !important;
+}
+body.equipo-page-japan .sticker-card {
+    background: #ef4444 !important;
+}
+body.equipo-page-panama .sticker-card {
+    background: #ef4444 !important;
+}
+
+body[class^="equipo-page-"]:not(.equipo-page-carta-00):not(.equipo-page-fwc):not(.equipo-page-mexico):not(.equipo-page-brazil):not(.equipo-page-cote-divoire):not(.equipo-page-ir-iran):not(.equipo-page-saudi-arabia):not(.equipo-page-algeria):not(.equipo-page-jordan):not(.equipo-page-portugal):not(.equipo-page-south-africa):not(.equipo-page-ecuador):not(.equipo-page-senegal):not(.equipo-page-colombia):not(.equipo-page-ghana):not(.equipo-page-korea-republic):not(.equipo-page-czechia):not(.equipo-page-bosnia):not(.equipo-page-haiti):not(.equipo-page-scotland):not(.equipo-page-usa):not(.equipo-page-australia):not(.equipo-page-curacao):not(.equipo-page-netherlands):not(.equipo-page-sweden):not(.equipo-page-new-zealand):not(.equipo-page-cabo-verde):not(.equipo-page-uruguay):not(.equipo-page-france):not(.equipo-page-norway):not(.equipo-page-argentina):not(.equipo-page-congo-dr):not(.equipo-page-uzbekistan):not(.equipo-page-canada):not(.equipo-page-switzerland):not(.equipo-page-morocco):not(.equipo-page-paraguay):not(.equipo-page-germany):not(.equipo-page-belgium):not(.equipo-page-egipt):not(.equipo-page-spain):not(.equipo-page-iraq):not(.equipo-page-croatia):not(.equipo-page-qatar) .sticker-card {
+    background: #ef4444 !important;
+}

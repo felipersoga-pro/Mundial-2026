@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ equipo.name }} - Mundial 2026{% endblock %}
+
+{% block body_class %}equipo-page-{{ equipo.id }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><span class="flag">{{ equipo.flag }}</span> {{ equipo.name }}</h1>
+    <p>Marca las monas que has conseguido</p>
+</div>
+
+<form method="POST" action="{{ url_for('equipo', equipo_id=equipo.id) }}" class="stickers-form">
+    <div class="stickers-grid">
+        {% for i in range(1, equipo.count + 1) %}
+            <div class="sticker-card {% if i in marcadas %}conseguida{% endif %}">
+                {% if equipo.id == 'carta-00' %}
+                    <div class="sticker-number" style="margin-top: 1rem;">00</div>
+                {% else %}
+                    <div class="sticker-country">{% if equipo.id == 'fwc' %}FWC{% elif equipo.id == 'cc' %}CC{% else %}{{ equipo.flag }}{% endif %}</div>
+                    <div class="sticker-number">{{ i }}</div>
+                {% endif %}
+                <label class="sticker-btn">
+                    <input type="checkbox" name="monas" value="{{ i }}" {% if i in marcadas %}checked{% endif %} class="hidden-checkbox">
+                    <span class="btn-text">{% if i in marcadas %}¡Conseguida!{% else %}Conseguida{% endif %}</span>
+                </label>
+            </div>
+        {% endfor %}
+    </div>
+    
+    <div class="form-actions">
+        <a href="{{ url_for('selecciones') }}" class="btn-secondary">Volver</a>
+        <button type="submit" class="btn-primary save-btn">Guardar</button>
+    </div>
+</form>
+
+<script>
+document.querySelectorAll('.hidden-checkbox').forEach(checkbox => {
+    checkbox.addEventListener('change', function() {
+        const card = this.closest('.sticker-card');
+        const textSpan = this.nextElementSibling;
+        
+        if (this.checked) {
+            card.classList.add('conseguida');
+            textSpan.textContent = '¡Conseguida!';
+        } else {
+            card.classList.remove('conseguida');
+            textSpan.textContent = 'Conseguida';
+        }
+    });
+});
+</script>
+{% endblock %}
